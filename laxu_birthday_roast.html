@@ -1,0 +1,210 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#fff;font-family:'Comic Neue',cursive;overflow-x:hidden}
+.screen{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.screen.on{display:flex}
+.bg-dots{position:absolute;inset:0;background-image:radial-gradient(#ff2d7822 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+
+/* SCREEN 0 - WARNING */
+#s0{background:#0a0a0a}
+.warning-badge{background:#ff2d78;color:#fff;font-family:'Bangers',cursive;font-size:1rem;letter-spacing:.2em;padding:.3rem 1.2rem;margin-bottom:1.5rem;display:inline-block}
+.big-title{font-family:'Bangers',cursive;font-size:clamp(3rem,12vw,7rem);line-height:1;color:#fff;letter-spacing:.05em}
+.big-title span{color:#ff2d78}
+.tagline{font-size:1.1rem;color:#888;margin:1rem 0 2rem;max-width:400px;line-height:1.6}
+.tagline b{color:#ff2d78}
+.btn{background:#ff2d78;color:#fff;border:none;font-family:'Bangers',cursive;font-size:1.3rem;letter-spacing:.15em;padding:.7rem 2.5rem;cursor:pointer;transition:transform .15s,box-shadow .15s;margin:.4rem}
+.btn:hover{transform:scale(1.05);box-shadow:0 0 20px #ff2d7888}
+.btn.ghost{background:transparent;border:2px solid #ff2d78;color:#ff2d78}
+.btn.ghost:hover{background:#ff2d78;color:#fff}
+
+/* SCREEN 1 - EVIDENCE FILE */
+#s1{background:#0a0a0a}
+.file-header{font-size:.75rem;letter-spacing:.4em;color:#ff2d78;text-transform:uppercase;margin-bottom:.5rem}
+.case-title{font-family:'Bangers',cursive;font-size:clamp(2rem,7vw,4rem);color:#fff;margin-bottom:1.5rem}
+.evidence-card{background:#111;border:2px solid #ff2d7844;padding:1.2rem 1.5rem;margin:.6rem auto;max-width:500px;width:100%;text-align:left;position:relative}
+.evidence-card .label{font-size:.7rem;letter-spacing:.3em;color:#ff2d78;text-transform:uppercase;margin-bottom:.3rem}
+.evidence-card .val{font-size:1.05rem;color:#eee;line-height:1.5}
+.stamp{position:absolute;top:50%;right:16px;transform:translateY(-50%) rotate(-12deg);border:3px solid #ff2d78;color:#ff2d78;font-family:'Bangers',cursive;font-size:1.1rem;letter-spacing:.1em;padding:.2rem .6rem;opacity:.7}
+
+/* SCREEN 2 - TIMELINE */
+#s2{background:#0a0a0a}
+.tl-item{max-width:500px;width:100%;text-align:left;margin:.8rem auto;padding-left:1.5rem;border-left:3px solid #ff2d78;position:relative}
+.tl-item::before{content:'';position:absolute;left:-7px;top:6px;width:11px;height:11px;background:#ff2d78;border-radius:50%}
+.tl-year{font-size:.75rem;color:#ff2d78;letter-spacing:.2em;text-transform:uppercase}
+.tl-text{font-size:1rem;color:#ccc;margin-top:.2rem;line-height:1.5}
+.tl-text b{color:#fff}
+
+/* SCREEN 3 - COURT CASE */
+#s3{background:#0a0a0a}
+.court-box{background:#111;border:2px solid #ff2d7833;padding:1.5rem;max-width:520px;width:100%;margin:1rem auto}
+.charge{display:flex;align-items:flex-start;gap:.8rem;margin:.8rem 0;padding:.8rem;background:#ff2d7811;border-left:3px solid #ff2d78}
+.charge-num{font-family:'Bangers',cursive;font-size:1.5rem;color:#ff2d78;min-width:32px}
+.charge-text{font-size:.95rem;color:#ccc;line-height:1.5}
+.charge-text b{color:#fff}
+.verdict{font-family:'Bangers',cursive;font-size:2.5rem;color:#ff2d78;margin:1.5rem 0 .5rem;letter-spacing:.1em}
+
+/* SCREEN 4 - STATS */
+#s4{background:#0a0a0a}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:520px;width:100%;margin:1.5rem auto}
+.stat-box{background:#111;border:1px solid #ff2d7833;padding:1rem;text-align:center}
+.stat-num{font-family:'Bangers',cursive;font-size:2.8rem;color:#ff2d78;line-height:1}
+.stat-label{font-size:.75rem;color:#888;letter-spacing:.1em;text-transform:uppercase;margin-top:.3rem;line-height:1.4}
+.vs-bar{max-width:500px;width:100%;margin:.8rem auto}
+.vs-label{display:flex;justify-content:space-between;font-size:.8rem;color:#888;margin-bottom:.3rem}
+.vs-track{height:8px;background:#222;border-radius:4px;overflow:hidden}
+.vs-fill-pink{height:100%;background:#ff2d78;border-radius:4px}
+.vs-fill-blue{height:100%;background:#4488ff;border-radius:4px;margin-left:auto}
+
+/* SCREEN 5 - FINAL */
+#s5{background:#0a0a0a}
+.hbd-title{font-family:'Bangers',cursive;font-size:clamp(2.5rem,10vw,6rem);line-height:1;margin-bottom:.5rem}
+.hbd-title .pink{color:#ff2d78}
+.final-msg{max-width:480px;font-size:1.1rem;color:#ccc;line-height:1.8;margin:1.5rem auto}
+.final-msg b{color:#fff}
+.final-msg .pink{color:#ff2d78}
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.cp{position:absolute;top:-10px;border-radius:50%;animation:cffall linear infinite}
+@keyframes cffall{to{transform:translateY(110vh) rotate(720deg)}}
+.hearts{font-size:2rem;margin:1rem 0;animation:hbeat .8s ease-in-out infinite alternate}
+@keyframes hbeat{from{transform:scale(1)}to{transform:scale(1.1)}}
+</style>
+
+<div id="s0" class="screen on">
+  <div class="bg-dots"></div>
+  <div class="warning-badge">⚠ CLASSIFIED DOCUMENT ⚠</div>
+  <h1 class="big-title">LAXU<br><span>EXPOSED</span></h1>
+  <p class="tagline">A forensic investigation into the world's most <b>chaotic birthday girl</b> and the poor soul known only as... The Victim.</p>
+  <button class="btn" onclick="go(1)">OPEN THE FILE</button>
+</div>
+
+<div id="s1" class="screen">
+  <div class="bg-dots"></div>
+  <div class="file-header">🗂 Case File #001 — Opened: Her Birthday</div>
+  <h2 class="case-title">Subject: LAXU</h2>
+  <div class="evidence-card">
+    <div class="label">Occupation</div>
+    <div class="val">Full-time menace. Part-time girlfriend. Expert teaser.</div>
+    <div class="stamp">CONFIRMED</div>
+  </div>
+  <div class="evidence-card">
+    <div class="label">Known Associates</div>
+    <div class="val">One (1) Victim. Tall enough to be useful, short enough to be teased about it constantly.</div>
+    <div class="stamp">VERIFIED</div>
+  </div>
+  <div class="evidence-card">
+    <div class="label">Primary Weapon</div>
+    <div class="val">Saying something devastatingly accurate about The Victim and then smiling like she didn't just end him.</div>
+    <div class="stamp">LETHAL</div>
+  </div>
+  <button class="btn" style="margin-top:1.5rem" onclick="go(2)">NEXT →</button>
+</div>
+
+<div id="s2" class="screen">
+  <div class="bg-dots"></div>
+  <div class="file-header">📅 Timeline of Events</div>
+  <h2 class="case-title" style="margin-bottom:1.5rem">How We Got Here</h2>
+  <div class="tl-item">
+    <div class="tl-year">Day 1</div>
+    <div class="tl-text">Laxu and The Victim meet. The Victim thinks he's the main character. <b>He is not.</b></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Day 3</div>
+    <div class="tl-text">First tease about his height/looks. The Victim laughs nervously. <b>It never stops.</b></div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Somewhere in the middle</div>
+    <div class="tl-text">They become chaotic together. <b>Two disasters. One relationship.</b> The universe is concerned.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">Every single day since</div>
+    <div class="tl-text">Laxu teases. The Victim suffers. <b>Both are happier than ever.</b> Nobody understands it.</div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-year">TODAY</div>
+    <div class="tl-text"><b>Her birthday.</b> The Victim spent actual time making this. She will absolutely roast him for it.</div>
+  </div>
+  <button class="btn" style="margin-top:1.5rem" onclick="go(3)">NEXT →</button>
+</div>
+
+<div id="s3" class="screen">
+  <div class="bg-dots"></div>
+  <div class="file-header">⚖️ The People vs. Laxu</div>
+  <h2 class="case-title">Formal Charges</h2>
+  <div class="court-box">
+    <div class="charge">
+      <div class="charge-num">1</div>
+      <div class="charge-text">Repeatedly and without remorse <b>teasing The Victim about his height/looks</b> — a crime she commits with visible enjoyment.</div>
+    </div>
+    <div class="charge">
+      <div class="charge-num">2</div>
+      <div class="charge-text"><b>Being chaotic</b> in a way that is technically exhausting but also somehow the best thing ever.</div>
+    </div>
+    <div class="charge">
+      <div class="charge-num">3</div>
+      <div class="charge-text">Making The Victim <b>completely unable to function normally</b> since the day they met.</div>
+    </div>
+    <div class="charge">
+      <div class="charge-num">4</div>
+      <div class="charge-text">Being <b>annoyingly impossible to stay mad at</b> — considered by experts to be her most dangerous ability.</div>
+    </div>
+  </div>
+  <div class="verdict">VERDICT: ICONIC</div>
+  <p style="color:#888;font-size:.9rem">All charges dropped. She's allowed to continue.</p>
+  <button class="btn" style="margin-top:1.5rem" onclick="go(4)">NEXT →</button>
+</div>
+
+<div id="s4" class="screen">
+  <div class="bg-dots"></div>
+  <div class="file-header">📊 Official Stats</div>
+  <h2 class="case-title">By The Numbers</h2>
+  <div class="stat-grid">
+    <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Times she won an argument</div></div>
+    <div class="stat-box"><div class="stat-num">0%</div><div class="stat-label">Times The Victim won an argument</div></div>
+    <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Teases about his height/looks</div></div>
+    <div class="stat-box"><div class="stat-num">1</div><div class="stat-label">Person who can get away with all of this</div></div>
+  </div>
+  <div class="vs-bar" style="margin-top:1rem">
+    <div class="vs-label"><span style="color:#ff2d78">Laxu — Who's in charge</span><span>97%</span></div>
+    <div class="vs-track"><div class="vs-fill-pink" style="width:97%"></div></div>
+  </div>
+  <div class="vs-bar">
+    <div class="vs-label"><span style="color:#4488ff">The Victim — Who thinks he's in charge</span><span>3%</span></div>
+    <div class="vs-track"><div class="vs-fill-blue" style="width:3%"></div></div>
+  </div>
+  <button class="btn" style="margin-top:1.5rem" onclick="go(5)">FINAL PAGE →</button>
+</div>
+
+<div id="s5" class="screen">
+  <div class="bg-dots"></div>
+  <div class="confetti-wrap" id="cf"></div>
+  <h1 class="hbd-title">HAPPY<br><span class="pink">BIRTHDAY</span><br>LAXU 🖤</h1>
+  <div class="hearts">💜🖤💜</div>
+  <div class="final-msg">
+    You are the most <b>chaotic, unpredictable, impossible</b> person The Victim has ever met.<br><br>
+    He wouldn't change a single thing.<br>
+    <span class="pink">(Except maybe how much you tease him. Please. He's begging.)</span><br><br>
+    Happy birthday to the girl who somehow makes <b>everything more fun</b> just by existing in it. 🎂
+  </div>
+  <button class="btn" onclick="go(0)" style="margin-top:1rem">↩ Read Again</button>
+</div>
+
+<script>
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.getElementById('s'+n).classList.add('on');
+  window.scrollTo(0,0);
+  if(n===5) boom();
+}
+function boom(){
+  const c=document.getElementById('cf');
+  c.innerHTML='';
+  const cols=['#ff2d78','#b44fff','#fff','#ffcc00','#00fff7'];
+  for(let i=0;i<70;i++){
+    const p=document.createElement('div');
+    p.className='cp';
+    p.style.cssText=`left:${Math.random()*100}vw;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*2}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    c.appendChild(p);
+  }
+}
+</script>
